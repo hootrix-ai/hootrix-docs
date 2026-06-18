@@ -1,0 +1,43 @@
+---
+title: Connect to OpenClaw
+description: Create a Hootrix account and API Key to link your OpenClaw instance
+---
+
+# Connect to OpenClaw
+
+Before traces can flow into Hootrix, you need a Hootrix account and an **API Key** that identifies your workspace to the Collector.
+
+## Step 1: Create a Hootrix Account
+
+1. Go to [hootrix.com](https://hootrix.com) and click **Get started**.
+2. Sign up with email or OAuth (GitHub, Google, WeChat, Douyin — see the login page for what is available).
+3. After login you land on your account home.
+
+New accounts receive **100 free credits** to explore paid features like span storage and Sage AI.
+
+## Step 2: Create an API Key
+
+1. Open **Settings → API Keys** ([hootrix.com/settings/api-keys](https://hootrix.com/settings/api-keys)).
+2. Click **Create new API Key** and give it a name (e.g. `openclaw-prod`).
+3. Copy the secret immediately — **Hootrix will not show the full key again**.
+
+<Warning>
+  Do not share your API key or commit it to source control. Treat it like a password.
+</Warning>
+
+This key authenticates your OpenClaw plugin with the Hootrix Collector. All traces ingested with this key are attributed to your account and workspace.
+
+## Step 3: Note Your Collector URL
+
+When configuring the plugin you will point OpenClaw at the Hootrix Collector:
+
+| Environment | Collector API URL |
+| --- | --- |
+| Hootrix Cloud (recommended) | `https://trace.hootrix.com` |
+| Self-hosted Collector (advanced) | `http://127.0.0.1:9823` |
+
+The Trace console at [app.hootrix.com](https://app.hootrix.com) talks to the same Collector API when you are logged in on the cloud.
+
+## Next Steps
+
+With your API Key and Collector URL ready, proceed to [Install the Plugin](/getting-started/install-plugin).

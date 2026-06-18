@@ -1,0 +1,81 @@
+---
+title: 安装插件
+description: 为 OpenClaw 安装 Hootrix Trace 插件并开始上报 Trace
+---
+
+# 安装 Hootrix Trace 插件
+
+`@hootrix/openclaw-hootrix-trace` 插件会 hook OpenClaw 生命周期事件 — LLM 调用、工具执行、会话边界 — 并将 Span 发送到 Hootrix Collector 存储与分析。
+
+## 步骤 1：安装插件
+
+在运行 OpenClaw 的机器上执行以下任一方式。
+
+**Clawhub（推荐）：**
+
+```bash
+openclaw plugins install clawhub:@hootrix/openclaw-hootrix-trace
+```
+
+**npm：**
+
+```bash
+openclaw plugins install @hootrix/openclaw-hootrix-trace
+```
+
+**一键安装脚本：**
+
+```bash
+curl -fsSL https://hootrix.com/install-hootrix-trace.sh | bash
+```
+
+## 步骤 2：配置 Collector 连接
+
+运行交互式配置向导（需已创建 [API Key](/zh/getting-started/connect-to-openclaw)）：
+
+```bash
+openclaw hootrix configure
+```
+
+按提示设置：
+
+- **apiUrl** — Collector 地址（云端 `https://trace.hootrix.com`）
+- **API key** — 在 Hootrix 网站创建的密钥
+
+凭证保存在 OpenClaw 配置目录中。
+
+## 步骤 3：重启 OpenClaw Gateway
+
+```bash
+openclaw gateway restart
+```
+
+使插件加载新配置。
+
+## 步骤 4：确认 Trace 已上报
+
+1. 在 OpenClaw 触发一次 Agent 运行（发消息或执行任务）。
+2. 打开 [Trace 控制台](https://app.hootrix.com)，浏览 **Messages（会话）** 或 **Traces**。
+3. 若自建 Collector，在 **Settings → Instances** 确认插件节点为 **Online**。
+
+首次成功运行后通常几分钟内可见数据。插件会缓冲事件，在关闭或定期 flush。
+
+## 采集的数据结构
+
+每次 Agent 运行形成 **Thread → Trace → Span** 层级：
+
+| 层级 | 说明 |
+| --- | --- |
+| **Thread** | 一次对话或会话（多轮上下文） |
+| **Trace** | Thread 内的一次 Agent 运行或任务 |
+| **Span** | 单步 — LLM 调用、工具执行、子 Agent 交接 |
+
+Span 包含模型名、Token 数、耗时、输入/输出（受安全策略脱敏）及错误信息。
+
+## 高级：自建 Collector
+
+若你自行部署 Collector（而非使用 Hootrix 云端），Collector 地址通常为 `http://127.0.0.1:9823`。配置步骤与云端相同，仅在 `openclaw hootrix configure` 中填入自建地址。自建环境下可在 **Settings → Instances** 确认插件节点为 **Online**。
+
+## 下一步
+
+数据开始流动后，查看 [连接与实例](/zh/getting-started/connections) 管理节点并进入分析。

@@ -1,0 +1,47 @@
+---
+title: View Connections
+description: Monitor plugin and Collector nodes, and browse traces in the Hootrix console
+---
+
+# View Connections
+
+After your plugin is configured, the [Trace console](https://app.hootrix.com) is your home base for observing Agent behavior.
+
+## Trace Console Overview
+
+The console sidebar includes:
+
+- **Messages / Traces** — Browse runs as **Thread → Trace → Span**
+- **Metrics Overview** — Token usage, latency, error rates, and activity heatmaps
+- **Alerts** — Smart notifications with Webhook delivery
+- **Security** — Policy hits, masking rules, and audit trails
+- **Settings → Instances** — Plugin and Collector node health
+
+On [app.hootrix.com](https://app.hootrix.com), Collector URL and API Key are handled automatically when you are logged in with the same Hootrix account. For self-hosted Collectors, configure them under **Settings → Collector connection**.
+
+## Instance Dashboard
+
+Open **Settings → Instances** to see connected infrastructure:
+
+| Node type | What it shows |
+| --- | --- |
+| **Plugin nodes** | OpenClaw hosts running `@hootrix/openclaw-hootrix-trace` — hostname, version, last seen, workspace |
+| **Collector nodes** | Collector processes receiving and storing spans — health, database status, uptime |
+
+Each plugin node reports **Online**, **Offline**, or **Error** based on recent heartbeats (active within ~10 minutes = online).
+
+Use **Test connection** in the Collector panel if nodes fail to load, then **Refresh** instance data.
+
+## Browsing Agent Runs
+
+From the **Messages** tab, open a session (Thread) to see all traces in that conversation. From **Traces**, filter by Agent, Channel, or time range to compare runs side by side.
+
+Each trace row shows tokens, duration, and status. Click a row to open the [Trace detail view](/trajectory-analysis/detail-views).
+
+## Multiple Agents or Workspaces
+
+If you run more than one Agent or framework, use the **Workspace** filter in the console header to switch between OpenClaw, Hermes Agent (coming soon), and other workspaces. Each workspace keeps its own trace namespace under your account.
+
+## Next Steps
+
+Click any trace to analyze it in depth on the [Metrics & Trace dashboard](/trajectory-analysis/dashboard), or ask [Sage](/ask-sage) why a run failed.

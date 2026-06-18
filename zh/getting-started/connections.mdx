@@ -1,0 +1,47 @@
+---
+title: 查看连接
+description: 在 Hootrix 控制台监控插件与 Collector 节点，浏览 Trace
+---
+
+# 查看连接与实例
+
+插件配置完成后，[Trace 控制台](https://app.hootrix.com) 是观测 Agent 行为的大本营。
+
+## 控制台概览
+
+侧边栏主要入口：
+
+- **Messages / Traces** — 以 **Thread → Trace → Span** 浏览运行记录
+- **Metrics Overview** — Token 用量、延迟、错误率与活动热力图
+- **Alerts** — 智能告警与 Webhook 推送
+- **Security** — 策略命中、脱敏规则与审计
+- **Settings → Instances** — 插件与 Collector 节点健康状态
+
+在 [app.hootrix.com](https://app.hootrix.com) 使用同一 Hootrix 账号登录时，Collector URL 与 API Key 会自动处理。自建 Collector 请在 **Settings → Collector connection** 中配置。
+
+## 实例面板
+
+打开 **Settings → Instances** 查看接入的基础设施：
+
+| 节点类型 | 展示内容 |
+| --- | --- |
+| **Plugin nodes** | 运行 `@hootrix/openclaw-hootrix-trace` 的 OpenClaw 主机 — 主机名、版本、最后活跃、工作区 |
+| **Collector nodes** | 接收与存储 Span 的 Collector 进程 — 健康状态、数据库、运行时长 |
+
+插件节点根据心跳显示 **Online**、**Offline** 或 **Error**（约 10 分钟内有心跳视为在线）。
+
+若节点加载失败，先在 Collector 面板 **Test connection**，再 **Refresh** 实例数据。
+
+## 浏览 Agent 运行
+
+在 **Messages** 标签打开会话（Thread）查看该对话下所有 Trace；在 **Traces** 按 Agent、Channel 或时间筛选，横向对比多次运行。
+
+每行展示 Token、耗时与状态。点击行进入 [Trace 详情](/zh/trajectory-analysis/detail-views)。
+
+## 多 Agent 与工作区
+
+若运行多个 Agent 或框架，使用控制台顶部的 **Workspace** 筛选器在 OpenClaw、Hermes Agent（即将支持）等工作区之间切换。各工作区在账号下拥有独立的 Trace 命名空间。
+
+## 下一步
+
+点击任意 Trace 深入 [指标与 Trace 仪表板](/zh/trajectory-analysis/dashboard)，或向 [Sage](/zh/ask-sage) 提问「这次为什么失败」。

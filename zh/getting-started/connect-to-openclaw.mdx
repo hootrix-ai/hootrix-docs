@@ -1,0 +1,43 @@
+---
+title: 连接 OpenClaw
+description: 注册 Hootrix 账号并创建 API Key，关联 OpenClaw 实例
+---
+
+# 连接 OpenClaw
+
+Trace 数据写入 Hootrix 之前，你需要一个 Hootrix 账号和用于 Collector 认证的 **API Key**。
+
+## 步骤 1：注册 Hootrix 账号
+
+1. 打开 [hootrix.com](https://hootrix.com)，点击 **开始使用**。
+2. 使用邮箱或 GitHub、Google、微信、抖音等 OAuth 登录（以登录页显示为准）。
+3. 登录后进入账号首页。
+
+新用户注册赠送 **100 积分**，可用于体验 Span 存储与 Sage AI 等付费能力。
+
+## 步骤 2：创建 API Key
+
+1. 打开 **设置 → API Keys**（[hootrix.com/settings/api-keys](https://hootrix.com/settings/api-keys)）。
+2. 点击 **创建新 API Key**，填写名称（如 `openclaw-prod`）。
+3. 立即复制密钥 — **完整密钥离开创建页后将无法再次查看**。
+
+<Warning>
+  请勿分享 API Key 或提交到代码仓库，应像密码一样妥善保管。
+</Warning>
+
+该 Key 用于 OpenClaw 插件向 Hootrix Collector 认证。使用此 Key 写入的 Trace 会归属到你的账号与工作区。
+
+## 步骤 3：确认 Collector 地址
+
+配置插件时需填写 Collector API 地址：
+
+| 环境 | Collector API URL |
+| --- | --- |
+| Hootrix 云端（推荐） | `https://trace.hootrix.com` |
+| 自建 Collector（高级） | `http://127.0.0.1:9823` |
+
+在 [app.hootrix.com](https://app.hootrix.com) 登录后，Trace 控制台会走同一套 Collector API。
+
+## 下一步
+
+API Key 与 Collector 地址就绪后，继续 [安装插件](/zh/getting-started/install-plugin)。

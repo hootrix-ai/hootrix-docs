@@ -1,0 +1,81 @@
+---
+title: Install the Plugin
+description: Install the Hootrix Trace plugin for OpenClaw and start streaming traces
+---
+
+# Install the Hootrix Trace Plugin
+
+The `@hootrix/openclaw-hootrix-trace` plugin hooks into OpenClaw lifecycle events — LLM calls, tool executions, session boundaries — and sends spans to the Hootrix Collector for storage and analysis.
+
+## Step 1: Install the Plugin
+
+Run one of the following on the machine where OpenClaw runs.
+
+**Clawhub (recommended):**
+
+```bash
+openclaw plugins install clawhub:@hootrix/openclaw-hootrix-trace
+```
+
+**npm:**
+
+```bash
+openclaw plugins install @hootrix/openclaw-hootrix-trace
+```
+
+**One-line installer:**
+
+```bash
+curl -fsSL https://hootrix.com/install-hootrix-trace.sh | bash
+```
+
+## Step 2: Configure the Collector Connection
+
+Run the interactive setup wizard (create an [API Key](/getting-started/connect-to-openclaw) first):
+
+```bash
+openclaw hootrix configure
+```
+
+When prompted, set:
+
+- **apiUrl** — your Collector URL (cloud: `https://trace.hootrix.com`)
+- **API key** — the secret you created on the Hootrix website
+
+The plugin stores credentials in your OpenClaw configuration directory.
+
+## Step 3: Restart the OpenClaw Gateway
+
+Reload the gateway so the plugin picks up the new configuration:
+
+```bash
+openclaw gateway restart
+```
+
+## Step 4: Verify Traces Are Flowing
+
+1. Trigger an Agent run on OpenClaw (send a message or run a task).
+2. Open the [Trace console](https://app.hootrix.com) and browse **Messages** (sessions) or **Traces**.
+3. If you self-host the Collector, confirm **Settings → Instances** shows your plugin node as **Online**.
+
+Traces usually appear within a few minutes of the first successful run. The plugin buffers events and flushes on shutdown or at intervals.
+
+## What Gets Captured
+
+Each Agent run produces a hierarchy of **Thread → Trace → Span**:
+
+| Level | Description |
+| --- | --- |
+| **Thread** | A conversation or session (multi-turn context) |
+| **Trace** | One Agent run or task execution within a thread |
+| **Span** | An individual step — LLM call, tool invocation, sub-agent handoff |
+
+Spans include model name, token counts, duration, inputs/outputs (subject to your security policies), and error details.
+
+## Advanced: Self-Hosted Collector
+
+If you run your own Collector instead of Hootrix Cloud, the URL is usually `http://127.0.0.1:9823`. The setup steps are the same — enter your self-hosted URL in `openclaw hootrix configure`. Confirm your plugin node shows **Online** under **Settings → Instances**.
+
+## Next Steps
+
+Once data is flowing, see [View Connections](/getting-started/connections) to manage instances and jump into analysis.

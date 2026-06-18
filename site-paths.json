@@ -1,0 +1,8 @@
+{
+  "basePath": "",
+  "siteUrl": "https://hootrix.com",
+  "assets": {
+    "logo": "/hootrix-log.png",
+    "favicon": "/hootrix-log.png"
+  }
+}
